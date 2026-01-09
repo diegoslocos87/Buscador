@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador de Preguntas</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .question-box {
+      background: white;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .option {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+
+    .correct {
+      background: #d4edda;
+      color: #155724;
+      font-weight: bold;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔎 Buscador de Preguntas</h1>
+
+  <input type="text" id="searchInput" placeholder="Escriba la pregunta...">
+
+  <div id="results"></div>
+
+  <!-- TU BASE DE DATOS -->
+  <script src="questions.js"></script>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const resultsDiv = document.getElementById("results");
+
+    searchInput.addEventListener("input", () => {
+      const text = searchInput.value.toLowerCase();
+      resultsDiv.innerHTML = "";
+
+      if (text.length < 3) return;
+
+      const matches = QUESTIONS.filter(q =>
+        q.question.toLowerCase().includes(text)
+      );
+
+      if (matches.length === 0) {
+        resultsDiv.innerHTML = "<p>No se encontraron preguntas.</p>";
+        return;
+      }
+
+      matches.forEach(q => {
+        const box = document.createElement("div");
+        box.className = "question-box";
+
+        let html = `<h3>${q.question}</h3>`;
+
+        q.options.forEach((opt, index) => {
+          if (index === q.correct) {
+            html += `<div class="option correct">✔ ${opt}</div>`;
+          } else {
+            html += `<div class="option wrong">✘ ${opt}</div>`;
+          }
+        });
+
+        box.innerHTML = html;
+        resultsDiv.appendChild(box);
+      });
+    });
+  </script>
+
+</body>
+</html>
